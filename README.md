@@ -1,4 +1,4 @@
-# highScore
+# HighScore
 
 Simple Node.js dice score project.
 

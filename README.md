@@ -1,33 +1,38 @@
-# HighScore
+# HighScore — Dice Scoring Game
 
-Simple Node.js dice score project.
+A simple Node.js app that rolls dice and calculates the highest score each round.
 
-It simulates dice rolls and calculates the high score for each round.
+## How scoring works
 
-## Run main file
+Each round, roll N dice. For every face value that appears, multiply it by how
+many dice show that value. The **high score** is the largest product.
 
-From the project folder:
+| Roll            | Products            | High Score |
+|-----------------|---------------------|------------|
+| [2, 3, 5, 5, 6] | 2×1, 3×1, 5×2, 6×1 | **10**     |
+| [6, 6, 5, 6, 6] | 5×1, 6×4           | **24**     |
+| [1, 1, 1, 1, 3] | 1×4, 3×1           | **4**      |
 
-```powershell
-node .\main.js
+## Run the game
+
+```sh
+node main.js                  # defaults: 1000 rounds, 5 dice, 6 sides
+node main.js 500 4 8          # 500 rounds, 4 dice, 8 sides
+node main.js --help
 ```
 
-Optional arguments:
+## Run the tests
 
-```powershell
-node .\main.js <rounds> <numDice> <numSides>
+```sh
+node calculations.test.js
 ```
 
-Example:
+## Project structure
 
-```powershell
-node .\main.js 1000 5 6
-```
-
-## Run test file
-
-From the project folder:
-
-```powershell
-node .\calculations.test.js
-```
+| File                    | Purpose                                     |
+|-------------------------|---------------------------------------------|
+| `main.js`               | CLI entry point — parses args, starts game  |
+| `calculations.js`       | Core logic: `calcHighScore`, `rollDice`, `runGame` |
+| `calculations.test.js`  | Dependency-free test suite                  |
+| `package.json`          | Project config (ES modules, npm scripts)    |
+| `plan.md`               | Implementation plan for this rewrite        |

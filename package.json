@@ -1,0 +1,10 @@
+{
+  "name": "high-score",
+  "version": "1.0.0",
+  "description": "Dice rolling game that calculates the highest score each round",
+  "type": "module",
+  "scripts": {
+    "start": "node main.js",
+    "test": "node calculations.test.js"
+  }
+}
